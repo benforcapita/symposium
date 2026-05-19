@@ -1,0 +1,103 @@
+export type BoardState = {
+  name: string;
+  position: number;
+  is_active: boolean;
+  is_terminal: boolean;
+};
+
+export type LocalTicket = {
+  id: string;
+  identifier: string;
+  title: string;
+  state: string;
+  labels: string[];
+  description?: string | null;
+};
+
+export type BoardPayload = {
+  states: BoardState[];
+  tickets: LocalTicket[];
+};
+
+export type CreateTicketInput = {
+  title: string;
+  state: string;
+};
+
+export type CreateAgentInput = {
+  name: string;
+  runner: string;
+  provider: string;
+  command: string;
+  model?: string;
+  endpoint?: string;
+  env?: string[];
+};
+
+export type LoadModelsInput = {
+  runner: string;
+  provider: string;
+  endpoint?: string;
+};
+
+export async function fetchBoard(): Promise<BoardPayload> {
+  const response = await fetch("/api/board");
+  if (!response.ok) {
+    throw new Error(`board_request_failed status=${response.status}`);
+  }
+  return response.json();
+}
+
+export async function createTicket(input: CreateTicketInput): Promise<LocalTicket> {
+  const response = await fetch("/api/tickets", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(input)
+  });
+  if (!response.ok) {
+    throw new Error(`create_ticket_failed status=${response.status}`);
+  }
+  return response.json();
+}
+
+export async function moveTicket(ticketId: string, state: string): Promise<void> {
+  const response = await fetch(`/api/tickets/${ticketId}/move`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ state })
+  });
+  if (!response.ok) {
+    throw new Error(`move_ticket_failed status=${response.status}`);
+  }
+}
+
+export async function createAgent(input: CreateAgentInput): Promise<void> {
+  const response = await fetch("/api/agents", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      ...input,
+      env: input.env ?? []
+    })
+  });
+  if (!response.ok) {
+    throw new Error(`create_agent_failed status=${response.status}`);
+  }
+}
+
+export async function fetchAvailableModels(input: LoadModelsInput): Promise<string[]> {
+  const params = new URLSearchParams();
+  params.set("runner", input.runner);
+  params.set("provider", input.provider);
+  if (input.endpoint) {
+    params.set("endpoint", input.endpoint);
+  }
+
+  const response = await fetch(`/api/models?${params.toString()}`);
+  if (!response.ok) {
+    throw new Error(`models_request_failed status=${response.status}`);
+  }
+
+  const payload = (await response.json()) as { models?: string[] };
+  return payload.models ?? [];
+}

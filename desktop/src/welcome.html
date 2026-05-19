@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Symposium Board</title>
+    <style>
+      :root {
+        background: #151713;
+        color: #f4efe4;
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        align-items: center;
+        display: grid;
+        margin: 0;
+        min-height: 100vh;
+        padding: 48px;
+      }
+
+      main {
+        display: grid;
+        gap: 22px;
+        max-width: 720px;
+      }
+
+      h1 {
+        font-size: clamp(34px, 6vw, 72px);
+        letter-spacing: 0;
+        line-height: 0.95;
+        margin: 0;
+      }
+
+      p {
+        color: #c8bfad;
+        font-size: 17px;
+        line-height: 1.55;
+        margin: 0;
+        max-width: 560px;
+      }
+
+      button {
+        align-items: center;
+        background: #e9d8a6;
+        border: 0;
+        border-radius: 8px;
+        color: #17140f;
+        cursor: pointer;
+        display: inline-flex;
+        font: inherit;
+        font-weight: 700;
+        height: 44px;
+        justify-content: center;
+        padding: 0 18px;
+        width: fit-content;
+      }
+
+      .status {
+        color: #aaa08f;
+        font-size: 13px;
+        min-height: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Symposium Board</h1>
+      <p>Open a project folder to start its local issue tracker board. Symposium stores board data inside the selected project folder.</p>
+      <button type="button" id="open-project">Open Folder</button>
+      <div class="status" id="status"></div>
+    </main>
+    <script src="./welcome.js"></script>
+  </body>
+</html>

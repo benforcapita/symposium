@@ -1,0 +1,34 @@
+# Rust
+/target/
+
+# Node
+node_modules/
+dist/
+
+# Desktop
+desktop/bin/
+desktop/dist/
+
+# OS
+.DS_Store
+
+# AI tooling / build scaffolding
+.claude/
+.superpowers/
+context/
+docs/superpowers/
+docs/superspirations/
+AGENTS.md
+WORKFLOW.example.md
+
+# App runtime data
+.symposium/
+.symphony/
+
+# Dev-generated files
+frontend/board/vite.config.dev.ts
+
+# IDE
+.idea/
+.vscode/
+*.swp

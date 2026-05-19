@@ -1,0 +1,44 @@
+{
+  "name": "symposium-board-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "macOS desktop shell for Symposium Board",
+  "author": "Symposium",
+  "main": "src/main.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "electron .",
+    "build:rust": "cargo build --release --manifest-path ../Cargo.toml",
+    "copy:rust": "mkdir -p bin && cp ../target/release/symposium bin/symposium",
+    "package:mac": "npm run build:rust && npm run copy:rust && electron-builder --mac dir",
+    "dist:mac": "npm run build:rust && npm run copy:rust && electron-builder --mac dmg",
+    "dev": "../scripts/dev.sh",
+    "rebuild": "../scripts/rebuild.sh"
+  },
+  "build": {
+    "appId": "dev.symposium.board",
+    "productName": "Symposium Board",
+    "electronDist": "node_modules/electron/dist",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "bin/symposium",
+        "to": "bin/symposium"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "target": [
+        "dir",
+        "dmg"
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.3.1",
+    "electron-builder": "^25.1.8"
+  }
+}
