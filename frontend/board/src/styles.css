@@ -122,6 +122,13 @@ button {
   margin: 0;
 }
 
+.app-header-icon {
+  height: 28px;
+  width: 28px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
 .app-header span {
   color: #6f6759;
   font-size: 13px;

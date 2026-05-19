@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Activity, Zap, Server, Circle, Play, Settings } from "lucide-react";
+import symposiumIcon from "./symposium-icon.png";
 import { AgentsView } from "./AgentsView";
 import { ProjectSetupPanel } from "./ProjectSetupPanel";
 import { BoardView } from "./BoardView";
@@ -338,7 +339,7 @@ export function App() {
     <main className={theme === "dark" ? "app-shell theme-dark" : "app-shell"}>
       <header className="app-header">
         <div>
-          <h1>Symposium Board</h1>
+          <h1><img src={symposiumIcon} alt="" className="app-header-icon" />Symposium Board</h1>
           <span>Local issue tracker</span>
         </div>
 

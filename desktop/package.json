@@ -34,7 +34,8 @@
       "target": [
         "dir",
         "dmg"
-      ]
+      ],
+      "icon": "build/icon.png"
     }
   },
   "devDependencies": {

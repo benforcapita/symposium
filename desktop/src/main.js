@@ -23,6 +23,7 @@ async function createWindow() {
     minWidth: 980,
     minHeight: 680,
     title: "Symposium Board",
+    icon: path.join(__dirname, "icon.png"),
     backgroundColor: "#151713",
     webPreferences: {
       contextIsolation: true,
